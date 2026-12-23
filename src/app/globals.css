@@ -1,0 +1,447 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/* Dark theme follows the data-theme attribute set before paint (system by default, 14.7). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Tailwind theme = the Visual Bible, and nothing else.
+ * Default palettes, type sizes, radii, shadows, eases, and breakpoints are cleared so only
+ * Bible tokens can be used.
+ */
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --ease-*: initial;
+  --breakpoint-*: initial;
+  --container-*: initial;
+  --animate-*: initial;
+
+  /* 4.1 Spacing: 4 px base, so `p-6` = space-6 = 24 px and `gap-0.5` = space-0.5 = 2 px */
+  --spacing: 4px;
+
+  /* 4.4 Breakpoints: xs < 600 · sm 600 · md 900 · lg 1280 · xl 1600 */
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 900px;
+  --breakpoint-lg: 1280px;
+  --breakpoint-xl: 1600px;
+
+  /* 4.2 Shape */
+  --radius-1: 4px;
+  --radius-2: 6px;
+  --radius-3: 10px;
+  --radius-4: 16px;
+  --radius-full: 999px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* 7.2 Easing */
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-settle: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-mechanical: linear;
+
+  /* 2.1 Brand ramps (theme-independent) */
+  --color-white: #ffffff;
+  --color-lava-100: #ffe3de;
+  --color-lava-300: #ff9e94;
+  --color-lava-400: #ff5f46;
+  --color-lava-500: #ff3621;
+  --color-lava-600: #eb1600;
+  --color-lava-700: #bd2b26;
+  --color-maroon-800: #98102a;
+  --color-oat-0: #ffffff;
+  --color-oat-50: #fbfaf8;
+  --color-oat-100: #f9f7f4;
+  --color-oat-150: #f2f0ec;
+  --color-oat-200: #eeede9;
+  --color-oat-300: #e2dfd8;
+  --color-oat-400: #d6d2c9;
+  --color-navy-50: #eef3f5;
+  --color-navy-100: #dce0e2;
+  --color-navy-200: #cddae5;
+  --color-navy-300: #90a5b1;
+  --color-navy-400: #7e929a;
+  --color-navy-500: #618794;
+  --color-navy-600: #5a6f77;
+  --color-navy-700: #1b5162;
+  --color-navy-800: #1b3139;
+  --color-navy-900: #0b2026;
+  --color-navy-950: #071519;
+
+  /* Ambient and signal motion (7.3, 10.2) */
+  --animate-live-pulse: live-pulse 1.2s ease-in-out infinite;
+  --animate-breathe: breathe 1.2s ease-in-out infinite;
+
+  @keyframes live-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
+
+/* Theme-dependent tokens map to utilities: `bg-surface-panel`, `text-text-secondary`, `border-border-default`… */
+@theme inline {
+  /* next/font appends the Bible fallbacks (3: "Segoe UI" · "Arial Narrow" · Consolas) to each family. */
+  --font-sans: var(--font-dm-sans);
+  --font-sign: var(--font-barlow);
+  --font-mono: var(--font-dm-mono);
+
+  --color-bg-app: var(--bg-app);
+  --color-bg-scene: var(--bg-scene);
+  --color-scene-grid: var(--scene-grid);
+  --color-scene-lane: var(--scene-lane);
+  --color-surface-panel: var(--surface-panel);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunk: var(--surface-sunk);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-selected: var(--surface-selected);
+  --color-surface-selected-bar: var(--surface-selected-bar);
+  --color-scrim: var(--scrim);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-disabled: var(--text-disabled);
+  --color-text-link: var(--text-link);
+  --color-text-brand: var(--text-brand);
+  --color-action-primary: var(--action-primary);
+  --color-action-primary-hover: var(--action-primary-hover);
+  --color-action-primary-label: var(--action-primary-label);
+  --color-action-secondary: var(--action-secondary);
+  --color-action-secondary-hover: var(--action-secondary-hover);
+  --color-action-secondary-border: var(--action-secondary-border);
+  --color-action-secondary-label: var(--action-secondary-label);
+  --color-focus-ring: var(--focus-ring);
+  --color-progress-fill: var(--progress-fill);
+  --color-progress-track: var(--progress-track);
+  --color-ink: var(--ink);
+  --color-ink-contrast: var(--ink-contrast);
+  --color-plate-bg: var(--plate-bg);
+  --color-plate-border: var(--plate-border);
+  --color-plate-text: var(--plate-text);
+  --color-plate-mono: var(--plate-mono);
+  --color-token-lava: var(--token-lava);
+  --color-code-bg: var(--code-bg);
+  --color-code-fg: var(--code-fg);
+  --color-code-comment: var(--code-comment);
+  --color-success: var(--success-fill);
+  --color-success-text: var(--success-text);
+  --color-success-tint: var(--success-tint);
+  --color-warning: var(--warning-fill);
+  --color-warning-text: var(--warning-text);
+  --color-warning-tint: var(--warning-tint);
+  --color-danger: var(--danger-fill);
+  --color-danger-text: var(--danger-text);
+  --color-danger-tint: var(--danger-tint);
+  --color-info: var(--info-fill);
+  --color-info-text: var(--info-text);
+  --color-info-tint: var(--info-tint);
+  --color-skipped-text: var(--skipped-text);
+  --color-photon-base: var(--photon-base);
+  --color-photon-edge: var(--photon-edge);
+  --color-gov-base: var(--gov-base);
+  --color-gov-edge: var(--gov-edge);
+  --color-gov-tint: var(--gov-tint);
+  --color-gov-tint-text: var(--gov-tint-text);
+  /* Tone slots, filled per element by [data-kind] / [data-signal] below */
+  --color-tone: var(--tone-text);
+  --color-tone-bg: var(--tone-bg);
+  --color-tone-fill: var(--tone-fill);
+
+  --shadow-e1: var(--e1);
+  --shadow-e2: var(--e2);
+  --shadow-e3: var(--e3);
+}
+
+/* 3.1 Type scale — one utility per Bible type token */
+@utility type-display {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+@utility type-h1 {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@utility type-h2 {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+@utility type-h3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+@utility type-body-l {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+}
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+@utility type-body-s {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+@utility type-label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+@utility type-overline {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility type-sign-l {
+  font-family: var(--font-sign);
+  font-size: 22px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+@utility type-sign-m {
+  font-family: var(--font-sign);
+  font-size: 14px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+@utility type-sign-s {
+  font-family: var(--font-sign);
+  font-size: 11px;
+  line-height: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@utility type-mono-l {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+@utility type-mono-m {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+@utility type-mono-s {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+@utility type-mono-xs {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tones: one attribute sets both slots, so a chip is `data-kind="predict"` + `text-tone bg-tone-bg`. */
+@layer base {
+  [data-kind="setup"] {
+    --tone-text: var(--kind-setup-text);
+    --tone-bg: var(--kind-setup-bg);
+  }
+  [data-kind="mechanism"] {
+    --tone-text: var(--kind-mechanism-text);
+    --tone-bg: var(--kind-mechanism-bg);
+  }
+  [data-kind="inspect"] {
+    --tone-text: var(--kind-inspect-text);
+    --tone-bg: var(--kind-inspect-bg);
+  }
+  [data-kind="predict"] {
+    --tone-text: var(--kind-predict-text);
+    --tone-bg: var(--kind-predict-bg);
+  }
+  [data-kind="break-it"] {
+    --tone-text: var(--kind-break-it-text);
+    --tone-bg: var(--kind-break-it-bg);
+  }
+  [data-kind="fix-it"] {
+    --tone-text: var(--kind-fix-it-text);
+    --tone-bg: var(--kind-fix-it-bg);
+  }
+  [data-kind="trade-off"] {
+    --tone-text: var(--kind-trade-off-text);
+    --tone-bg: var(--kind-trade-off-bg);
+  }
+  [data-kind="recap"] {
+    --tone-text: var(--kind-recap-text);
+    --tone-bg: var(--kind-recap-bg);
+  }
+  [data-signal="success"] {
+    --tone-fill: var(--success-fill);
+    --tone-text: var(--success-text);
+    --tone-bg: var(--success-tint);
+  }
+  [data-signal="warning"] {
+    --tone-fill: var(--warning-fill);
+    --tone-text: var(--warning-text);
+    --tone-bg: var(--warning-tint);
+  }
+  [data-signal="danger"] {
+    --tone-fill: var(--danger-fill);
+    --tone-text: var(--danger-text);
+    --tone-bg: var(--danger-tint);
+  }
+  [data-signal="info"] {
+    --tone-fill: var(--info-fill);
+    --tone-text: var(--info-text);
+    --tone-bg: var(--info-tint);
+  }
+  [data-signal="skipped"] {
+    --tone-fill: transparent;
+    --tone-text: var(--skipped-text);
+    --tone-bg: transparent;
+  }
+
+  html {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 24px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  /* 4.2 Focus: 2 px ring at 2 px offset, everywhere */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  code {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer components {
+  /* The Sawtooth: material edges in light, rimless faces in dark (14.4). */
+  .lf-mark g {
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+  }
+  [data-theme="dark"] .lf-mark g {
+    stroke-width: 0;
+  }
+
+  /* Isometric sprites: 1.25 px material edges in light; a 1 px top rim only in dark (5.1, 14.4).
+     `--edge` is set per sprite to its material's edge (light) or rim (dark) token. */
+  .lf-iso .lf-side,
+  .lf-iso .lf-top {
+    stroke: var(--edge, var(--mat-machine-edge));
+    stroke-width: var(--edge-width);
+    stroke-linejoin: round;
+  }
+  [data-theme="dark"] .lf-iso .lf-side {
+    stroke: none;
+  }
+
+  /* Technical View: materials go schematic (25% saturation, edges kept); the ground, signals, and
+     the lava token keep their color (3.2). */
+  .lf-viewport[data-view="technical"] .lf-world,
+  .lf-campus[data-view="technical"] .lf-world {
+    filter: url(#lf-schematic);
+  }
+}
+
+/* 14.7 Theme switching: a 160 ms crossfade, instant under reduced motion. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* The Learning Completion Record prints on its own: the app is hidden and the sheets (outside it) are shown. */
+.lf-print-root {
+  display: none;
+}
+@media print {
+  body > *:not(.lf-print-root) {
+    display: none !important;
+  }
+  .lf-print-root {
+    display: block !important;
+  }
+  .lf-print-page {
+    overflow: hidden;
+    break-after: page;
+    page-break-after: always;
+  }
+  .lf-print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .lf-sheet {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

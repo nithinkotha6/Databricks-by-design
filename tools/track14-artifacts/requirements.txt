@@ -1,0 +1,8 @@
+# Track 14 (troubleshooting): the same SEPARATE venv as Tracks 08 and 11 (%TEMP%\t08venv), see make_delta.py in tools/track0809-artifacts
+pyspark==4.0.1
+delta-spark==4.0.0
+pandas
+pyarrow
+# jars (fetched with PowerShell, Maven is blocked for Java): delta-spark_2.13-4.0.0.jar, delta-storage-4.0.0.jar in %TEMP%\deltajars
+# JDK 17 in %TEMP%\jdk17, hadoop.dll + winutils.exe in ~\hadoopbin
+# run (from tools/track14-artifacts): make_errors.py, make_ui.py, make_memory.py (spawns one process per scenario), then build_ts.py

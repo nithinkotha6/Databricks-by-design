@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <style>
+    .g1{fill:#D9A62A}.g2{fill:#AC8929}.g3{fill:#E4C16A}.gold{stroke:#625828}
+    .s1{fill:#9AA8B5}.s2{fill:#7B8A96}.s3{fill:#B8C2CB}.silver{stroke:#475962}
+    .b1{fill:#B5693B}.b2{fill:#905936}.b3{fill:#CB9676}.bronze{stroke:#523F2F}
+    g{stroke-width:.6;stroke-linejoin:round}
+    @media (prefers-color-scheme: dark){
+      .g1{fill:#DBAB37}.g2{fill:#997826}.g3{fill:#E3BD63}
+      .s1{fill:#A0ADB9}.s2{fill:#707982}.s3{fill:#B5BFC8}
+      .b1{fill:#B97247}.b2{fill:#825032}.b3{fill:#C8916F}
+      g{stroke-width:0}
+    }
+  </style>
+  <g class="gold">
+    <polygon class="g1" points="10.25,15.68 17.25,19.18 17.25,10.78 10.25,7.28"/>
+    <polygon class="g2" points="20.75,17.43 17.25,19.18 17.25,10.78 20.75,9.03"/>
+    <polygon class="g3" points="13.75,5.53 20.75,9.03 17.25,10.78 10.25,7.28"/>
+  </g>
+  <g class="silver">
+    <polygon class="s1" points="6.75,17.43 13.75,20.93 13.75,14.8 6.75,11.3"/>
+    <polygon class="s2" points="17.25,19.18 13.75,20.93 13.75,14.8 17.25,13.05"/>
+    <polygon class="s3" points="10.25,9.55 17.25,13.05 13.75,14.8 6.75,11.3"/>
+  </g>
+  <g class="bronze">
+    <polygon class="b1" points="3.25,19.18 10.25,22.68 10.25,18.83 3.25,15.33"/>
+    <polygon class="b2" points="13.75,20.93 10.25,22.68 10.25,18.83 13.75,17.08"/>
+    <polygon class="b3" points="6.75,13.58 13.75,17.08 10.25,18.83 3.25,15.33"/>
+  </g>
+  <circle cx="15.5" cy="2.93" r="1.6" fill="#FF3621"/>
+</svg>

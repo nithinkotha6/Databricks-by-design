@@ -1,0 +1,6 @@
+# Track 11 (performance): the same SEPARATE venv as Track 08 (%TEMP%\t08venv), see make_delta.py in tools/track0809-artifacts
+pyspark==4.0.1
+delta-spark==4.0.0
+# jars (fetched with PowerShell, Maven is blocked for Java): delta-spark_2.13-4.0.0.jar, delta-storage-4.0.0.jar in %TEMP%\deltajars
+# JDK 17 in %TEMP%\jdk17, hadoop.dll + winutils.exe in ~\hadoopbin
+# run (from tools/track11-artifacts): make_small_files.py, make_skipping.py, make_layout.py, make_skew.py, then build_ts.py

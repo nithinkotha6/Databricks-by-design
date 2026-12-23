@@ -1,0 +1,326 @@
+/*
+ * Databricks by Design — theme tokens.
+ * Every value comes from the Visual Bible (sections 2, 4, 13, 14).
+ * Token names mirror the Bible with "/" written as "-": `surface/panel` → `--surface-panel`.
+ * Light is :root; dark is [data-theme="dark"], set before paint by the theme script.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* 13.1 Surfaces and borders */
+  --bg-app: #f9f7f4;
+  --bg-scene: #eeede9;
+  --scene-grid: #e2dfd8;
+  --scene-lane: #90a5b1;
+  --surface-panel: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunk: #f2f0ec;
+  --surface-hover: #fbfaf8;
+  --surface-selected: #ffe3de;
+  --surface-selected-bar: #eb1600;
+  --scrim: rgba(11, 32, 38, 0.4);
+  --border-subtle: #e6e3dd;
+  --border-default: #dce0e2;
+  --border-strong: #7e929a;
+
+  /* 13.2 Text and actions */
+  --text-primary: #1b3139;
+  --text-secondary: #5a6f77;
+  --text-disabled: #9aabb2;
+  --text-link: #2272b4;
+  --text-brand: #bd2b26;
+  --action-primary: #eb1600;
+  --action-primary-hover: #bd2b26;
+  --action-primary-label: #ffffff;
+  --action-secondary: #ffffff;
+  --action-secondary-hover: #f2f0ec;
+  --action-secondary-border: #dce0e2;
+  --action-secondary-label: #1b3139;
+  --focus-ring: #2272b4;
+  --progress-fill: #eb1600;
+  --progress-track: #e2dfd8;
+  /* Ink: the selected view-toggle segment, switches, coach marks (navy-800 / oat-100; inverted in dark). */
+  --ink: #1b3139;
+  --ink-contrast: #f9f7f4;
+
+  /* 13.3 Scene */
+  --plate-bg: #ffffff;
+  --plate-border: #dce0e2;
+  --plate-text: #1b3139;
+  --plate-mono: #5a6f77;
+  --shadow-contact: rgba(27, 49, 57, 0.14);
+  --token-lava: #ff3621;
+  --token-lava-glow: rgba(255, 54, 33, 0.3);
+  --zone-tint: 6%;
+  --edge-width: 1.25px;
+
+  /* 13.4 Code surface */
+  --code-bg: #132a31;
+  --code-fg: #e8eef0;
+  --code-key: #8cc4ff;
+  --code-string: #f2c572;
+  --code-number: #7fddb8;
+  --code-keyword: #ff8a73;
+  --code-punctuation: #9db2ba;
+  --code-comment: #8fa3ab;
+  --code-add: #6fdda3;
+  --code-remove: #ff8fa3;
+  --code-meta: #b9a8ff;
+
+  /* 13.5 Elevation */
+  --e1: 0 1px 2px rgba(27, 49, 57, 0.06), 0 1px 1px rgba(27, 49, 57, 0.04);
+  --e2: 0 8px 24px rgba(27, 49, 57, 0.12);
+  --e3: 0 24px 48px rgba(27, 49, 57, 0.18);
+
+  /* 2.3 Signals: fill · text and outline · tint */
+  --success-fill: #00a972;
+  --success-text: #0b7a52;
+  --success-tint: #ddf4ea;
+  --warning-fill: #ffab00;
+  --warning-text: #8a5a00;
+  --warning-tint: #fff1d1;
+  --danger-fill: #c81e4a;
+  --danger-text: #b0173f;
+  --danger-tint: #fce4ea;
+  --info-fill: #2272b4;
+  --info-text: #1d63a0;
+  --info-tint: #e3eff9;
+  --skipped-text: #5a6f77;
+  --ghost-opacity: 0.3;
+
+  /* 2.10 Step-kind tones (chrome only) */
+  --kind-setup-text: #6b5326;
+  --kind-setup-bg: #f2e8d5;
+  --kind-mechanism-text: #1d5f98;
+  --kind-mechanism-bg: #e1edf8;
+  --kind-inspect-text: #5b34b0;
+  --kind-inspect-bg: #ece5fa;
+  --kind-predict-text: #0c6a5e;
+  --kind-predict-bg: #dcf2ee;
+  --kind-break-it-text: #a3123a;
+  --kind-break-it-bg: #fbe3e9;
+  --kind-fix-it-text: #0b6b44;
+  --kind-fix-it-bg: #ddf3e7;
+  --kind-trade-off-text: #865300;
+  --kind-trade-off-bg: #fcebcc;
+  --kind-recap-text: #1b3139;
+  --kind-recap-bg: #e3e9ec;
+
+  /* 2.4 Medallion materials: top · base (left) · right · edge, plus the badge letter */
+  --mat-raw-top: #d4bfa5;
+  --mat-raw-base: #c2a47e;
+  --mat-raw-right: #9a876b;
+  --mat-raw-edge: #58574b;
+  --mat-raw-letter: #3d3529;
+  --mat-bronze-top: #cb9676;
+  --mat-bronze-base: #b5693b;
+  --mat-bronze-right: #905936;
+  --mat-bronze-edge: #523f2f;
+  --mat-bronze-letter: #3e2a1c;
+  --mat-silver-top: #b8c2cb;
+  --mat-silver-base: #9aa8b5;
+  --mat-silver-right: #7b8a96;
+  --mat-silver-edge: #475962;
+  --mat-silver-letter: #2c3a41;
+  --mat-gold-top: #e4c16a;
+  --mat-gold-base: #d9a62a;
+  --mat-gold-right: #ac8929;
+  --mat-gold-edge: #625828;
+  --mat-gold-letter: #3f3612;
+
+  /* 2.7 Other scene materials */
+  --mat-crate-top: #e0dbd2;
+  --mat-crate-base: #d3ccbe;
+  --mat-crate-right: #a7a69d;
+  --mat-crate-edge: #5f6866;
+  --mat-paper-top: #f9f5ed;
+  --mat-paper-base: #f7f1e5;
+  --mat-paper-right: #c3c3bb;
+  --mat-paper-edge: #6e7876;
+  --mat-machine-top: #90abb4;
+  --mat-machine-base: #618794;
+  --mat-machine-right: #4e707c;
+  --mat-machine-edge: #2f4b54;
+  --mat-belt-top: #717c82;
+  --mat-belt-base: #34444c;
+  --mat-belt-right: #2b3c44;
+  --mat-belt-edge: #1c2f36;
+  --mat-glass: rgba(207, 227, 234, 0.6);
+  --mat-glass-edge: #90a5b1;
+
+  /* 2.5 Photon (cyan belongs to Photon alone) */
+  --photon-top: #4ccbeb;
+  --photon-base: #00b5e2;
+  --photon-right: #0294b9;
+  --photon-edge: #065f75;
+  --photon-glow: rgba(123, 230, 255, 0.35);
+  --photon-decal: #065f75;
+
+  /* 2.6 Governance (indigo: someone decided who may do this) */
+  --gov-top: #8c8ce2;
+  --gov-base: #5b5bd6;
+  --gov-right: #494eaf;
+  --gov-edge: #2d3970;
+  --gov-tint: #e8e8fb;
+  --gov-tint-text: #2d3970;
+  --gov-thread: #5b5bd6;
+  --gov-redaction: #1b3139;
+
+  /* 2.8 Change slips (CDC only) */
+  --slip-insert: #ffffff;
+  --slip-insert-glyph: #0b7a52;
+  --slip-update: #fff3bf;
+  --slip-update-glyph: #8a5a00;
+  --slip-delete: #ffe0e6;
+  --slip-delete-glyph: #b0173f;
+
+  /* 2.9 Key palette (Okabe–Ito) */
+  --key-p0: #e69f00;
+  --key-p1: #56b4e9;
+  --key-p2: #009e73;
+  --key-p3: #f0e442;
+  --key-p4: #0072b2;
+  --key-p5: #d55e00;
+  --key-p6: #cc79a7;
+  --key-p7: #999999;
+  --key-outline: #1b3139;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* 14.1 Surfaces and borders */
+  --bg-app: #0b2026;
+  --bg-scene: #0f262c;
+  --scene-grid: #1a353c;
+  --scene-lane: #4d6b75;
+  --surface-panel: #132d35;
+  --surface-raised: #18363f;
+  --surface-sunk: #0e242a;
+  --surface-hover: #1b3a44;
+  --surface-selected: #3a1a17;
+  --surface-selected-bar: #ff5f46;
+  --scrim: rgba(0, 0, 0, 0.55);
+  --border-subtle: #1e3b44;
+  --border-default: #24434d;
+  --border-strong: #6a8790;
+
+  /* 14.2 Text and actions */
+  --text-primary: #f3f1ec;
+  --text-secondary: #a7b9c0;
+  --text-disabled: #5e7880;
+  --text-link: #6cb2f0;
+  --text-brand: #ff7a61;
+  --action-secondary: #18363f;
+  --action-secondary-hover: #1b3a44;
+  --action-secondary-border: #24434d;
+  --action-secondary-label: #f3f1ec;
+  --focus-ring: #6cb2f0;
+  --progress-fill: #ff5f46;
+  --progress-track: #24434d;
+  --ink: #f9f7f4;
+  --ink-contrast: #1b3139;
+
+  /* 14.3 Scene */
+  --plate-bg: #18363f;
+  --plate-border: #2c4c56;
+  --plate-text: #f3f1ec;
+  --plate-mono: #a7b9c0;
+  --shadow-contact: rgba(0, 0, 0, 0.45);
+  --token-lava-glow: rgba(255, 54, 33, 0.45);
+  --zone-tint: 8%;
+  --edge-width: 1px;
+
+  /* 14.5 Code surface and elevation */
+  --code-bg: #071519;
+  --e1: 0 0 0 1px #24434d;
+  --e2: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px #24434d;
+  --e3: 0 24px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px #24434d;
+
+  /* 2.3 Signals (dark columns) */
+  --success-fill: #2fc48a;
+  --success-text: #5fd8a6;
+  --success-tint: #0f3a2c;
+  --warning-fill: #ffc24d;
+  --warning-text: #ffc857;
+  --warning-tint: #3a2e10;
+  --danger-fill: #ff5c7a;
+  --danger-text: #ff8299;
+  --danger-tint: #43141f;
+  --info-fill: #4a9be0;
+  --info-text: #7ab8f0;
+  --info-tint: #10304a;
+  --skipped-text: #a7b9c0;
+  --ghost-opacity: 0.35;
+
+  /* 2.10 Step-kind tones (dark) */
+  --kind-setup-text: #e9d3a6;
+  --kind-setup-bg: #3a2f1a;
+  --kind-mechanism-text: #9cc8f2;
+  --kind-mechanism-bg: #13304a;
+  --kind-inspect-text: #c7b3f5;
+  --kind-inspect-bg: #2c2148;
+  --kind-predict-text: #7fd9c8;
+  --kind-predict-bg: #0f3a35;
+  --kind-break-it-text: #ff9aae;
+  --kind-break-it-bg: #46141f;
+  --kind-fix-it-text: #7ddcac;
+  --kind-fix-it-bg: #0f3a28;
+  --kind-trade-off-text: #f6c877;
+  --kind-trade-off-bg: #3b2c0e;
+  --kind-recap-text: #e3e9ec;
+  --kind-recap-bg: #24434d;
+
+  /* 14.4 Dark materials: no edges — the "edge" slot carries the 1 px top rim */
+  --mat-raw-top: #d3bca1;
+  --mat-raw-base: #c6a986;
+  --mat-raw-right: #8b765e;
+  --mat-raw-edge: #e5d8c9;
+  --mat-bronze-top: #c8916f;
+  --mat-bronze-base: #b97247;
+  --mat-bronze-right: #825032;
+  --mat-bronze-edge: #e0c0ac;
+  --mat-silver-top: #b5bfc8;
+  --mat-silver-base: #a0adb9;
+  --mat-silver-right: #707982;
+  --mat-silver-edge: #d4dae0;
+  --mat-gold-top: #e3bd63;
+  --mat-gold-base: #dbab37;
+  --mat-gold-right: #997826;
+  --mat-gold-edge: #efd9a5;
+  --mat-crate-top: #dfdacf;
+  --mat-crate-base: #d6cfc2;
+  --mat-crate-right: #969188;
+  --mat-crate-edge: #ede9e4;
+  --mat-paper-top: #eee8db;
+  --mat-paper-base: #e9e1d1;
+  --mat-paper-right: #a39e92;
+  --mat-paper-edge: #f5f2ea;
+  --mat-machine-top: #8ba7b0;
+  --mat-machine-base: #6a8e9a;
+  --mat-machine-right: #4a636c;
+  --mat-machine-edge: #bcccd2;
+  --mat-belt-top: #72858d;
+  --mat-belt-base: #4a626d;
+  --mat-belt-right: #34454c;
+  --mat-belt-edge: #aeb8bd;
+
+  /* 2.5 / 2.6 (dark) */
+  --photon-top: #44c8ea;
+  --photon-base: #0fb9e4;
+  --photon-right: #0a82a0;
+  --photon-edge: #93e0f3;
+  --photon-glow: rgba(123, 230, 255, 0.6);
+  --photon-decal: #e8fbff;
+  --gov-top: #8787e1;
+  --gov-base: #6565d8;
+  --gov-right: #474797;
+  --gov-edge: #babaed;
+  --gov-tint: #23244a;
+  --gov-tint-text: #babaed;
+  --gov-thread: #8787e1;
+  --gov-redaction: #e9e1d1;
+
+  --key-outline: #f9f7f4;
+}

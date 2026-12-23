@@ -1,0 +1,57 @@
+# Line endings
+# Text files are stored with LF and checked out with LF on every platform, whatever core.autocrlf says, so a
+# Windows checkout and a Linux build (CI, Vercel) read identical bytes.
+* text=auto eol=lf
+
+# Text types used here, stated explicitly so detection never has to guess
+# (the *.generated.ts files contain lines of more than 100,000 characters)
+*.ts    text eol=lf
+*.tsx   text eol=lf
+*.js    text eol=lf
+*.mjs   text eol=lf
+*.cjs   text eol=lf
+*.json  text eol=lf
+*.css   text eol=lf
+*.html  text eol=lf
+*.svg   text eol=lf
+*.md    text eol=lf
+*.txt   text eol=lf
+*.py    text eol=lf
+*.java  text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.sh    text eol=lf
+.gitignore      text eol=lf
+.gitattributes  text eol=lf
+.nvmrc          text eol=lf
+
+# Windows scripts that require CRLF
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+
+# Binary assets: never converted and never diffed as text
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.avif  binary
+*.bmp   binary
+*.ico   binary
+*.pdf   binary
+*.zip   binary
+*.gz    binary
+*.7z    binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.eot   binary
+*.mp3   binary
+*.mp4   binary
+*.webm  binary
+*.parquet binary
+*.jar   binary
+*.class binary
+*.pyc   binary

@@ -1,0 +1,11 @@
+# Track 09.01 (Spark Declarative Pipelines): venv %TEMP%\t04venv
+pyspark==4.3.0
+pyyaml
+grpcio
+grpcio-status
+googleapis-common-protos
+pandas
+pyarrow
+numpy
+# Track 08 (Delta): a SEPARATE venv %TEMP%\t08venv, see make_delta.py
+#   pyspark==4.0.1  delta-spark==4.0.0
