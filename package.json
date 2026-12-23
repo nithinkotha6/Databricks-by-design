@@ -8,10 +8,9 @@
   },
   "scripts": {
     "content": "node scripts/generate-content.mjs",
-    "source-zip": "node scripts/build-source-zip.mjs",
-    "predev": "npm run content && npm run source-zip",
+    "predev": "npm run content",
     "dev": "next dev",
-    "prebuild": "npm run content && npm run source-zip",
+    "prebuild": "npm run content",
     "build": "next build",
     "postbuild": "node scripts/verify-export.mjs --fix",
     "verify-export": "node scripts/verify-export.mjs",

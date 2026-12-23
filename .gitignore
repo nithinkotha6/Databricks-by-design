@@ -36,9 +36,6 @@ yarn-error.log*
 # vercel
 .vercel
 
-# the downloadable source package, built by `npm run build`
-/public/source/
-
 # typescript
 *.tsbuildinfo
 next-env.d.ts

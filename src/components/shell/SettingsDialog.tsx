@@ -16,7 +16,6 @@ import { CampusMeter } from "@/components/metrics/ProgressRing";
 import { TrackIcon } from "@/components/icons/TrackIcon";
 import { SignalBadge } from "@/components/badges/SignalBadge";
 import { LearnerNameInput } from "@/components/completion/LearnerNameInput";
-import { SourcePackage } from "./SourcePackage";
 
 const icon = { size: 16, strokeWidth: 1.5, absoluteStrokeWidth: true, "aria-hidden": true } as const;
 
@@ -52,8 +51,8 @@ function LearnerNameField() {
 
 /**
  * Settings — Visual Bible 12.4 and 14.7: theme, view, home view, opt-in Predict accuracy, and
- * local progress with Export, Import, and Reset (reset asks first). Also the shift log (12.3), the name on the
- * completion record, and the source code download.
+ * local progress with Export, Import, and Reset (reset asks first). Also the shift log (12.3) and the name on the
+ * completion record.
  */
 export function SettingsDialog() {
   const open = useUiStore((s) => s.settingsOpen);
@@ -230,8 +229,6 @@ export function SettingsDialog() {
             </p>
           </div>
         </section>
-
-        <SourcePackage />
       </div>
     </Dialog>
   );

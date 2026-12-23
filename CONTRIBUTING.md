@@ -146,4 +146,4 @@ A missing intermediate file is recorded in the module's `ENGINE.missing` (or `sk
 
 ## Version control
 
-Commit `package-lock.json` and `src/content/generated/` (`npm run content` regenerates it, so check the diff after any docs change); never commit `.next/`, `out/`, `node_modules/` or `public/source/`; commit `AGENTS.md` changes that `next dev` re-adds.
+Commit `package-lock.json` and `src/content/generated/` (`npm run content` regenerates it, so check the diff after any docs change); never commit `.next/`, `out/` or `node_modules/`; commit `AGENTS.md` changes that `next dev` re-adds.

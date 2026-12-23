@@ -24,51 +24,26 @@ npm run dev       # regenerates content, then starts http://localhost:3000
 To check the production build, which is the one your visitors get:
 
 ```bash
-npm run build     # content → source package → static export into out/ → export check
+npm run build     # content → static export into out/ → export check
 npm run preview   # serves out/ at http://localhost:4173
 ```
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Regenerates content from `docs/`, builds the source package, then starts Next.js in development |
+| `npm run dev` | Regenerates content from `docs/`, then starts Next.js in development |
 | `npm run build` | The same preparation, then exports the whole site as static files into `out/`, then checks the export |
 | `npm run preview` | Serves `out/` locally with 404 handling that matches a static host (`npm start` does not work with a static export) |
 | `npm run content` | Parses the docs into `src/content/generated/` and validates them; fails on any inconsistency |
 | `npm run typecheck` | Content, route type generation (`next typegen`), then `tsc --noEmit` |
 | `npm run lint` | ESLint (flat config, React Compiler rules) |
 | `npm test` | Node's built-in test runner over `src/**/*.test.ts` (completion rules, records, summaries; no browser needed) |
-| `npm run source-zip` | Builds the downloadable source package into `public/source/` (part of `dev` and `build`) |
-| `npm run verify-export` | Checks `out/`: required files, no nested `__next.*` folders, and the source package. `--fix` repairs the folders (runs automatically after `build`) |
-
-## Your own copy: Download Source Code
-
-Open **Settings** in the app and choose **Download Source Code**. You get one ZIP of the whole project (source, lesson content, configuration, documentation and assets; no `node_modules`, build output, `.git` or secrets). It is built at the same time as the site, so it always matches the version you are looking at; Settings shows that version, the commit it was built from and the ZIP's SHA-256.
-
-Then, to make it yours:
-
-```bash
-unzip databricks-by-design-source-v*.zip -d databricks-by-design    # or extract it with your file manager
-cd databricks-by-design
-npm ci
-npm run dev                                                          # check it runs
-
-git init -b main
-git add .
-git commit -m "Initial commit"
-# create an empty repository on GitHub (no README, no .gitignore), then:
-git remote add origin https://github.com/<you>/<repo>.git
-git push -u origin main
-```
-
-Using the GitHub CLI instead: `gh repo create <repo> --private --source . --push`.
-
-Before publishing it publicly, **choose a license** and add a `LICENSE` file; the project does not ship one, so nothing grants others the right to reuse it until you do. Also check that the name Databricks by Design is free for you to use.
+| `npm run verify-export` | Checks `out/`: required files and no nested `__next.*` folders. `--fix` repairs the folders (runs automatically after `build`) |
 
 ## Deploy on Vercel
 
 The site is a Next.js static export, so any static host works. On [Vercel](https://vercel.com):
 
-1. Push the project to a Git repository (above) and choose **Add New → Project** in Vercel, then import it. The repository must be one your Vercel account can connect to; Vercel's free Hobby plan covers personal, non-commercial use.
+1. Push the project to a Git repository and choose **Add New → Project** in Vercel, then import it. The repository must be one your Vercel account can connect to; Vercel's free Hobby plan covers personal, non-commercial use.
 2. Keep the settings from `vercel.json`: install `npm ci`, build `npm run build`, output directory `out`. Vercel uses the Node version in `package.json` (`engines.node`, 24.x).
 3. Optional: set `NEXT_PUBLIC_SITE_URL` to your site's address (for example `https://your-site.vercel.app`) so `sitemap.xml` and canonical links are produced. Without it the site works the same but publishes no sitemap. On Vercel the production URL is picked up automatically.
 4. Deploy. `vercel.json` also sets the security headers (including a Content-Security-Policy and `frame-ancestors 'none'`) and long-lived caching for `/_next/static/`.
@@ -126,7 +101,6 @@ Bible-style hash links (`#/delta-log/4`) redirect to their paths. The lesson fra
 
 ```text
 scripts/generate-content.mjs      docs → typed data, with validation (totals, rhythm rules, slugs, IDs)
-scripts/build-source-zip.mjs      the downloadable source package (what is included is set in source-package.config.mjs)
 scripts/verify-export.mjs         checks (and, on Windows, repairs) the static export
 tools/spec-pipeline/              Python that generates 01.01's screen spec and spec.ts (paths are relative to the folder; see CONTRIBUTING)
 tools/track*-artifacts/           Python (Spark, Delta, delta-rs) that captures the real engine output behind Tracks 02, 04, 06, 08, 09.01, 11 and 14
@@ -151,7 +125,7 @@ src/
   lib/                            brand names, motion tokens, fonts, theme, iso projection, routes, progress selectors, keyboard, completion, film
   stores/                         preferences · progress · completion · lesson-session · ui, plus the hydration gate
   components/
-    shell/                        TopBar, Breadcrumb, Sidebar, SearchPalette, Settings/Shortcuts dialogs, SourcePackage, hotkeys, announcer
+    shell/                        TopBar, Breadcrumb, Sidebar, SearchPalette, Settings/Shortcuts dialogs, hotkeys, announcer
     lesson/                       LessonShell, SceneGround, SceneOverlays, ViewToggle (+ X-ray sweep, coach mark),
                                   BottomBar (Transport, LessonStepper, CompactStepper), TeachingPanel, PanelSheet
     cards/  metrics/  badges/  ui/   reusable building blocks (see /design-system)
