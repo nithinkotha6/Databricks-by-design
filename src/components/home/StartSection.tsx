@@ -1,15 +1,16 @@
 "use client";
 
-import Link from "next/link";
-import { lessonsOfTrack, TRACKS } from "@/content/catalog";
-import { NOTICE } from "@/lib/brand";
+import { lessonsOfTrack } from "@/content/catalog";
 import { routes } from "@/lib/routes";
 import { usePreferencesStore } from "@/stores/preferences";
 import { Card } from "@/components/cards/Card";
 import { ButtonLink } from "@/components/ui/Button";
 
-/** Start here — frames the optional Contoso Synapse case study and offers two starting doors. */
-export function StartView() {
+/**
+ * Combined onboarding section on Home (`/`): the two starting doors, the optional Contoso
+ * Synapse case-study story, suggested paths, and the one-paragraph factory overview.
+ */
+export function StartSection() {
   const track00First = lessonsOfTrack("00")[0];
   const track01Lessons = lessonsOfTrack("01");
   const track01First = track01Lessons[0];
@@ -33,17 +34,10 @@ export function StartView() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-[900px] px-4 py-8 sm:px-6 lg:py-12">
-      <header>
+    <div id="start-here" className="mt-14 max-w-[900px] scroll-mt-20">
+      <section aria-labelledby="start-story">
         <p className="type-overline text-text-brand">Start here</p>
-        <h1 className="mt-2 type-h1 text-text-primary">Start here</h1>
-        <p className="mt-4 type-body-l text-text-secondary">
-          Databricks by Design shows what Azure Databricks is actually doing under the hood. Each lesson is a small simulation you can play, pause and inspect. There are no accounts, and your progress stays in your browser.
-        </p>
-      </header>
-
-      <section aria-labelledby="start-story" className="mt-10">
-        <h2 id="start-story" className="type-h2 text-text-primary">
+        <h2 id="start-story" className="mt-2 type-h2 text-text-primary">
           The story: Contoso runs out of room
         </h2>
         <p className="mt-3 type-body text-text-secondary">
@@ -105,28 +99,6 @@ export function StartView() {
         </p>
       </section>
 
-      <section aria-labelledby="start-tracks" className="mt-10">
-        <h2 id="start-tracks" className="type-h2 text-text-primary">
-          How the course is organised
-        </h2>
-        <ul className="mt-4 divide-y divide-border-subtle rounded-3 border border-border-default bg-surface-panel">
-          {TRACKS.map((track) => (
-            <li key={track.id}>
-              <Link
-                href={routes.track(track.id)}
-                className="flex items-baseline gap-3 px-4 py-2.5 type-body-s text-text-primary transition-colors hover:bg-surface-hover"
-              >
-                <span className="shrink-0 type-mono-s text-text-secondary">{track.id}</span>
-                <span>
-                  {track.subject}
-                  {track.id === "00" && <span className="text-text-secondary"> (optional case study)</span>}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section aria-labelledby="start-paths" className="mt-10">
         <h2 id="start-paths" className="type-h2 text-text-primary">
           Suggested paths
@@ -163,8 +135,6 @@ export function StartView() {
           The lessons explain Databricks through a fictional factory: data arrives at the receiving docks, is stored in the ledger room, is processed on the assembly floor, and is governed by the security office. In any lesson, switch Factory | Technical to see the plain Databricks names on the same scene.
         </p>
       </section>
-
-      <p className="mt-12 type-body-s text-text-secondary">{NOTICE}</p>
     </div>
   );
 }

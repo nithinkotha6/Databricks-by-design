@@ -12,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (!base) return [];
   const paths = [
     routes.home(),
-    routes.start(),
     ...TRACKS.map((t) => routes.track(t.id)),
     ...LESSON_INDEX.flatMap((l) => Array.from({ length: l.stepCount }, (_, i) => routes.lesson(l.slug, i + 1))),
     routes.guide(),
