@@ -161,7 +161,7 @@ All 59 simulations are built from 12 reusable rigs, so the front end needs to bu
 Databricks by Design · Azure Databricks, under the hood
 15 tracks · 61 lessons · 504 steps
 
-├── 00 · Moving Day — From Synapse to Databricks  [Beginner]
+├── 00 · Moving Day (Case Study) — From Synapse to Databricks  [Beginner]
 │   ├── why-moving                Why We Are Moving                        7
 │   └── synapse-vs-databricks     Synapse vs Databricks Architecture       9
 │
@@ -259,7 +259,7 @@ Databricks by Design · Azure Databricks, under the hood
 
 | # | Track | Factory zone | Difficulty | Lessons | Steps | Prerequisites |
 |---|---|---|---|---|---|---|
-| 00 | Moving Day — From Synapse to Databricks | Moving day | Beginner | 2 | 16 | None |
+| 00 | Moving Day (Case Study) — From Synapse to Databricks | Moving day | Beginner | 2 | 16 | None |
 | 01 | Factory Orientation — The Lakehouse | Visitor center | Beginner | 4 | 33 | None |
 | 02 | Delta Lake & the Transaction Log | Ledger room | Beginner → Intermediate | 5 | 44 | 01 |
 | 03 | Spark Execution | Assembly floor | Intermediate | 5 | 40 | 01 |
@@ -319,9 +319,9 @@ Solid arrows are required prerequisites; dotted arrows are recommended.
 
 ## 6. Tracks in detail
 
-### Track 00 · Moving Day — From Synapse to Databricks
+### Track 00 · Moving Day (Case Study) — From Synapse to Databricks
 
-- **Learning objective:** Leave the track able to explain, to a Synapse team, why the move is happening, how every part of a Synapse estate maps to Azure Databricks, what Synapse limits, what Databricks adds, and which habits to unlearn. Every later lesson carries a **Synapse bridge** that builds on this map ([synapse-map.md](./synapse-map.md)).
+- **Learning objective:** An optional case study. Follow Contoso, a fictional company, as it moves from Azure Synapse to Azure Databricks, then leave able to explain, to a Synapse team, why the move is happening, how every part of a Synapse estate maps to Azure Databricks, what Synapse limits, what Databricks adds, and which habits to unlearn. Every later lesson carries a **Synapse bridge** that builds on this map ([synapse-map.md](./synapse-map.md)).
 - **Factory zone:** Moving day: two campuses side by side, the estate learners run today and the lakehouse they are moving to. Track 00 has no building on the campus map.
 - **Difficulty:** Beginner
 - **Prerequisites:** None (a working knowledge of Azure Synapse Analytics helps)

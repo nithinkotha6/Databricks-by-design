@@ -88,6 +88,7 @@ docs/ ──► scripts/generate-content.mjs ──► src/content/generated/*.t
 | Route | Screen | Notes |
 |---|---|---|
 | `/` | Home: campus map (default) or list view, Continue card, campus power meter | The campus map reuses screen spec 9b (station s = 0.25) |
+| `/start` | Start here: course overview, optional Contoso case study framing, two starting doors, track index, and suggested paths | Sets the Synapse lens preference on choice |
 | `/track/[trackId]` | Track page: building at L1, objective, difficulty, "Recommended first" chips, lesson cards | 15 static pages |
 | `/[lesson]` | Redirects to `/[lesson]/1` | |
 | `/[lesson]/[step]` | Lesson frame: scene card, bottom bar, teaching panel | 504 static pages |

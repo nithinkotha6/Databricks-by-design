@@ -15,7 +15,7 @@ export const PANELS: Record<number, PanelSpec> = {
     blocks: [
       ["para", "Contoso runs on **Azure Synapse Analytics**. **Qlik Replicate** loads its SQL Server sources into one **dedicated SQL pool**, the Replica/Bronze layer. **Synapse ETL** (copy activities, SQL scripts, stored procedures) builds Silver and Gold in that same pool, and **Views** over Gold feed **Power BI**."],
       ["para", "APIs and external datasets arrive through **Synapse pipelines** and **Spark notebooks**, sometimes via **ADLS**, into Replica/Bronze. The pool is already at the **largest size Synapse offers: 30,000 DWU**, and from 4 to 8 a.m. Synapse ETL and Power BI all land on it at once."],
-      ["para", "Contoso is a fictional company. Its estate, and the numbers in it, are assumptions made up for this course, not facts about any real organization."],
+      ["para", "Contoso is a fictional company. Its estate, and the numbers in it, are assumptions made up for this course, not facts about any real organization. Not on Synapse? Read \"dedicated SQL pool\" as the fixed-size warehouse or cluster you provision ahead of time: the problem and the answer are the same."],
       ["para", "Pick a part to see what it can do, and what it cannot."],
       ["note", "Tip", "Hover any object to see its factory name and its real name. With the **Synapse** lens on, you also see its Synapse name and how closely Databricks matches it."],
     ],

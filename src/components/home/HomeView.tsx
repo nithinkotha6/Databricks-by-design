@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { COURSE } from "@/content/catalog";
 import { NOTICE, WELCOME_TEXT } from "@/lib/brand";
 import { campusCompletion } from "@/lib/progress";
+import { routes } from "@/lib/routes";
 import { useHasHydrated } from "@/stores/hydration";
 import { usePreferencesStore, type HomeView as HomeViewMode } from "@/stores/preferences";
 import { useProgressStore } from "@/stores/progress";
@@ -32,6 +34,12 @@ export function HomeView() {
           <h1 className="mt-2 type-display text-text-primary">See what Azure Databricks is actually doing.</h1>
           <p className="mt-3 type-body-l text-text-secondary">{COURSE.summary}</p>
           <p className="mt-3 type-body text-text-secondary">{WELCOME_TEXT}</p>
+          <p className="mt-2 type-body-s text-text-secondary">
+            New here?{" "}
+            <Link href={routes.start()} className="text-text-link hover:underline">
+              Start here: the Contoso story and where to begin →
+            </Link>
+          </p>
           <p className="mt-3 type-mono-s text-text-secondary">
             {COURSE.trackCount} tracks · {COURSE.lessonCount} lessons · {COURSE.stepCount} steps
           </p>

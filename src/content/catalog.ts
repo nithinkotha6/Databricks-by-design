@@ -22,7 +22,7 @@ export const trackOverline = (track: Track) => `${track.id} · ${track.name}`;
 export const buildingLabel = (track: Track) => `${track.id} ${track.building}`;
 /** Sidebar label: the Databricks term for the track, not its factory building. */
 const SIDEBAR_NAMES: Record<string, string> = {
-  "00": "Synapse Migration",
+  "00": "Case Study",
   "01": "Lakehouse Basics",
   "02": "Delta Lake",
   "03": "Spark Execution",

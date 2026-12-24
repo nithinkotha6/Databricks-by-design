@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { routes } from "@/lib/routes";
 import { buildingLabel, getLessonMeta, getTrack } from "@/content/catalog";
@@ -20,6 +21,7 @@ interface Crumb {
  */
 export function Breadcrumb({ className }: { className?: string }) {
   const route = useRoute();
+  const pathname = usePathname().replace(/\/+$/, "");
   const crumbs: Crumb[] = [];
 
   if (route.kind === "lesson") {
@@ -40,6 +42,8 @@ export function Breadcrumb({ className }: { className?: string }) {
     if (route.objectId) crumbs.push({ label: route.objectId, mono: true });
   } else if (route.kind === "home") {
     crumbs.push({ label: "Campus" });
+  } else if (pathname === routes.start()) {
+    crumbs.push({ label: "Start here" });
   }
 
   return (

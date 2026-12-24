@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BadgeCheck, BookOpen, ChevronDown, Keyboard, Map as MapIcon, Settings } from "lucide-react";
+import { BadgeCheck, BookOpen, ChevronDown, Compass, Keyboard, Map as MapIcon, Settings } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { routes, type RouteContext } from "@/lib/routes";
 import { getLessonMeta, lessonsOfTrack, sidebarLabel, TRACKS } from "@/content/catalog";
@@ -102,11 +102,22 @@ function SidebarContent({ route }: { route: RouteContext }) {
   const current = TRACKS.find((t) => t.id === currentTrackId);
   const others = TRACKS.filter((t) => t.id !== currentTrackId);
   const completionState = useCompletion().state;
-  const onCompletion = usePathname() === routes.completion();
+  const pathname = usePathname().replace(/\/+$/, "");
+  const onStart = pathname === routes.start();
+  const onCompletion = pathname === routes.completion();
 
   return (
     <div className="flex h-full min-h-0 flex-col">
       <nav aria-label="Campus" className="border-b border-border-subtle p-2">
+        <Link
+          href={routes.start()}
+          onClick={closeOverlay}
+          aria-current={onStart ? "page" : undefined}
+          className="flex h-9 items-center gap-2 rounded-2 px-2 type-label text-text-primary hover:bg-surface-hover aria-[current=page]:bg-surface-sunk"
+        >
+          <Compass size={16} strokeWidth={1.5} absoluteStrokeWidth className="text-text-secondary" aria-hidden />
+          Start here
+        </Link>
         <Link
           href={routes.home()}
           onClick={closeOverlay}

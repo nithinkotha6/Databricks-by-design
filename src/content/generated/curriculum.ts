@@ -63,14 +63,14 @@ export const TRACKS: readonly Track[] = [
   {
     "id": "00",
     "number": 0,
-    "name": "Moving Day",
+    "name": "Moving Day (Case Study)",
     "subject": "From Synapse to Databricks",
-    "topic": "Moving Day — From Synapse to Databricks",
+    "topic": "Moving Day (Case Study) — From Synapse to Databricks",
     "building": "Moving Day",
     "icon": "Moving truck",
     "zone": "Moving day",
     "zoneDescription": "Moving day: two campuses side by side, the estate learners run today and the lakehouse they are moving to. Track 00 has no building on the campus map.",
-    "objective": "Leave the track able to explain, to a Synapse team, why the move is happening, how every part of a Synapse estate maps to Azure Databricks, what Synapse limits, what Databricks adds, and which habits to unlearn. Every later lesson carries a **Synapse bridge** that builds on this map (synapse-map.md).",
+    "objective": "An optional case study. Follow Contoso, a fictional company, as it moves from Azure Synapse to Azure Databricks, then leave able to explain, to a Synapse team, why the move is happening, how every part of a Synapse estate maps to Azure Databricks, what Synapse limits, what Databricks adds, and which habits to unlearn. Every later lesson carries a **Synapse bridge** that builds on this map (synapse-map.md).",
     "difficulty": {
       "from": "beginner",
       "label": "Beginner"

@@ -6,6 +6,7 @@
 
 export const routes = {
   home: () => "/",
+  start: () => "/start",
   track: (trackId: string) => `/track/${trackId}`,
   lesson: (slug: string, step = 1) => `/${slug}/${step}`,
   guide: (objectId?: string) => (objectId ? `/guide/${objectId}` : "/guide"),
@@ -20,7 +21,7 @@ export type RouteContext =
   | { kind: "other" };
 
 /** Static top-level pages that are not lessons (they win over `[lesson]` in the router too). */
-const STATIC_PAGES = new Set(["design-system", "completion"]);
+const STATIC_PAGES = new Set(["design-system", "completion", "start"]);
 
 /** Reads a pathname (or a Bible-style hash path) into a route context. */
 export function parseRoute(pathname: string): RouteContext {
