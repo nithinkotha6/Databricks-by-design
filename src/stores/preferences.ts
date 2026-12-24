@@ -8,7 +8,7 @@ export type ViewMode = "factory" | "technical";
 export type HomeView = "campus" | "list";
 
 export interface PreferencesData {
-  /** System by default; the top-bar toggle overrides it (Visual Bible 14.7). */
+  /** Light by default; the top-bar toggle switches to dark and is stored locally (Visual Bible 14.7). */
   theme: ThemePreference;
   /** The chosen view carries across steps and lessons (Visual Bible 3.2). */
   view: ViewMode;
@@ -35,7 +35,7 @@ interface PreferencesState extends PreferencesData {
 }
 
 const DEFAULTS: PreferencesData = {
-  theme: "system",
+  theme: "light",
   view: "factory",
   homeView: "campus",
   coachMarksSeen: {},
@@ -59,9 +59,13 @@ export const usePreferencesStore = create<PreferencesState>()(
     }),
     {
       name: PREFERENCES_STORAGE_KEY,
-      version: 1,
+      version: 2,
       storage: localJSONStorage<PreferencesData>(),
       skipHydration: true,
+      migrate: (persisted): PreferencesData => {
+        const state = (persisted ?? {}) as Partial<PreferencesData>;
+        return { ...DEFAULTS, ...state, theme: state.theme === "dark" ? "dark" : "light" };
+      },
       partialize: ({ theme, view, homeView, coachMarksSeen, showPredictAccuracy, synapseLens, learnerName }): PreferencesData => ({
         theme,
         view,

@@ -1255,7 +1255,7 @@ Dark materials have no edges. They use a 1 px **rim** on top edges, and every ri
 
 ### 14.7 Theme switching
 
-- **Default and persistence:** follows the system setting by default; the top-bar toggle overrides it and is stored locally.
+- **Default and persistence:** light by default; the top-bar toggle switches to dark and is stored locally.
 - **Switching** crossfades in 160 ms with no layout shift, and the scene swaps material sets in place.
 - **Thumbnails and share images** are generated per theme from each step's canonical end state.
 

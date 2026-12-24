@@ -99,13 +99,12 @@ export function SettingsDialog() {
           <h3 id="settings-appearance" className="pt-4 pb-1 type-overline text-text-secondary">
             Appearance
           </h3>
-          <Row label="Theme" hint="Follows your system unless you choose.">
+          <Row label="Theme" hint="Light by default. Your choice is saved in this browser.">
             <SegmentedControl<ThemePreference>
               label="Theme"
               value={prefs.theme}
               onChange={prefs.setTheme}
               options={[
-                { value: "system", label: "System" },
                 { value: "light", label: "Light" },
                 { value: "dark", label: "Dark" },
               ]}

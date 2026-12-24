@@ -144,7 +144,7 @@ src/
   - **Type:** one utility per type token: `type-h2`, `type-sign-m`, `type-mono-s`, and so on.
 - **Tones:** step-kind and signal colors are set with one attribute, for example `data-kind="predict"` or `data-signal="warning"`, plus `text-tone bg-tone-bg`.
 - **Motion:** tokens (durations, staggers, eases, `dur-travel`) live in `src/lib/tokens/motion.ts`. Motion honors `prefers-reduced-motion`.
-- **Theme:** follows the system by default. The top-bar toggle overrides it and is stored locally. An inline script applies it before first paint, and switching crossfades in 160 ms.
+- **Theme:** light by default; the top-bar toggle switches to dark and is stored locally. An inline script applies it before first paint, and switching crossfades in 160 ms.
 
 ### State (Zustand)
 

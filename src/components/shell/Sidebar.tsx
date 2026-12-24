@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { BadgeCheck, BookOpen, ChevronDown, Keyboard, Map as MapIcon, Settings } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { routes, type RouteContext } from "@/lib/routes";
-import { buildingLabel, getLessonMeta, lessonsOfTrack, TRACKS } from "@/content/catalog";
+import { getLessonMeta, lessonsOfTrack, sidebarLabel, TRACKS } from "@/content/catalog";
 import { lessonProgressLabel, lessonStatus, trackCompletion, visitedCount } from "@/lib/progress";
 import { useCompletion } from "@/lib/completion/useCompletion";
 import { useProgressStore } from "@/stores/progress";
@@ -41,7 +41,7 @@ function TrackGroup({
           className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-2 px-2 text-text-primary hover:bg-surface-hover"
         >
           <TrackIcon trackId={track.id} size={16} className="shrink-0 text-text-secondary" />
-          <span className="truncate type-label">{buildingLabel(track)}</span>
+          <span className="truncate type-label">{sidebarLabel(track)}</span>
           <span className="ml-auto type-mono-xs text-text-secondary" aria-label={`${done.complete} of ${done.total} lessons complete`}>
             {done.complete}/{done.total}
           </span>
@@ -50,7 +50,7 @@ function TrackGroup({
           type="button"
           aria-expanded={expanded}
           aria-controls={listId}
-          aria-label={`${expanded ? "Collapse" : "Expand"} ${track.building}`}
+          aria-label={`${expanded ? "Collapse" : "Expand"} ${sidebarLabel(track)}`}
           onClick={onToggle}
           className="flex size-7 shrink-0 items-center justify-center rounded-2 text-text-secondary hover:bg-surface-hover"
         >
@@ -114,7 +114,7 @@ function SidebarContent({ route }: { route: RouteContext }) {
           className="flex h-9 items-center gap-2 rounded-2 px-2 type-label text-text-primary hover:bg-surface-hover aria-[current=page]:bg-surface-sunk"
         >
           <MapIcon size={16} strokeWidth={1.5} absoluteStrokeWidth className="text-text-secondary" aria-hidden />
-          Campus
+          Course Map
         </Link>
         <Link
           href={routes.guide()}
@@ -123,7 +123,7 @@ function SidebarContent({ route }: { route: RouteContext }) {
           className="flex h-9 items-center gap-2 rounded-2 px-2 type-label text-text-primary hover:bg-surface-hover aria-[current=page]:bg-surface-sunk"
         >
           <BookOpen size={16} strokeWidth={1.5} absoluteStrokeWidth className="text-text-secondary" aria-hidden />
-          Field Guide
+          Reference Guide
         </Link>
         {completionState !== "locked" && (
           <Link

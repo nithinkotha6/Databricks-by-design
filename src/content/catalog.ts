@@ -20,6 +20,25 @@ export const tracksOfPart = (part: Part): Track[] => part.trackIds.map((id) => t
 export const trackOverline = (track: Track) => `${track.id} · ${track.name}`;
 /** Breadcrumb and campus label: "02 Ledger Room" (Visual Bible 6.5 building name). */
 export const buildingLabel = (track: Track) => `${track.id} ${track.building}`;
+/** Sidebar label: the Databricks term for the track, not its factory building. */
+const SIDEBAR_NAMES: Record<string, string> = {
+  "00": "Synapse Migration",
+  "01": "Lakehouse Basics",
+  "02": "Delta Lake",
+  "03": "Spark Execution",
+  "04": "Catalyst & Photon",
+  "05": "Unity Catalog",
+  "06": "Streaming",
+  "07": "Auto Loader",
+  "08": "CDC",
+  "09": "DLT Pipelines",
+  "10": "Workflows",
+  "11": "Performance",
+  "12": "SQL Warehouses",
+  "13": "Architecture",
+  "14": "Troubleshooting",
+};
+export const sidebarLabel = (track: Track) => `${track.id} ${SIDEBAR_NAMES[track.id] ?? track.building}`;
 
 /** Next lesson in course order: the next one in the track, then the first lesson of the next track. */
 export function nextLessonAfter(slug: string): LessonMeta | undefined {
